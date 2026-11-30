@@ -1,8 +1,7 @@
 package com.ccsw.ludoteca_2_backend.category.model;
 
 import jakarta.persistence.*;
-import java.util.ArrayList;
-import java.util.List;
+
 
 /**
  * @author Joanne Zamorano
@@ -20,12 +19,9 @@ public class Category {
     @Column(name = "name", nullable = false)
     private String name;
 
-    @ManyToOne
-    @JoinColumn(name = "parent_id")
-    private Category parent;
+    @Column(name = "subcategory", nullable = false)
+    private String subcategory;
 
-    @OneToMany(mappedBy = "parent")
-    private List<Category> subcategories = new ArrayList<>();
 
     /**
      * @return id
@@ -59,21 +55,15 @@ public class Category {
         this.name = name;
     }
 
-
-    public Category getParent() {
-        return this.parent;
+    public String getSubcategory() {
+        return  this.subcategory;
     }
 
-    public void setParent(Category parent) {
-        this.parent = parent;
+    public void setSubcategory(String subcategory) {
+        this.subcategory = subcategory;
     }
 
-    public List<Category> getSubcategories() {
-        return this.subcategories;
-    }
 
-    public void setSubcategories(List<Category> subcategories) {
-        this.subcategories = subcategories;
-    }
+
 
 }

@@ -9,5 +9,5 @@ import org.springframework.data.repository.CrudRepository;
  */
 public interface CategoryRepository extends CrudRepository<Category, Long> {
 
-    boolean existsByName(String name);
+    boolean existsByNameAndSubcategory(String name, String subcategory);
 }

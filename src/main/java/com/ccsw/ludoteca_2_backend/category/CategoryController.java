@@ -40,7 +40,6 @@ public class CategoryController {
         List<Category> categories = this.categoryService.findAll();
 
         return categories.stream()
-                .filter(category -> category.getParent() == null)
                 .map(this::convertToDto)
                 .collect(Collectors.toList());
     }
@@ -51,16 +50,8 @@ public class CategoryController {
 
         dto.setId(category.getId());
         dto.setName(category.getName());
+        dto.setSubcategory(category.getSubcategory());
 
-        dto.setParentId(category.getParent() !=null
-                ? category.getParent().getId()
-                :null);
-
-        dto.setSubcategories(
-                category.getSubcategories().stream()
-                        .map(this::convertToDto)
-                        .collect(Collectors.toList())
-        );
         return dto;
     }
 

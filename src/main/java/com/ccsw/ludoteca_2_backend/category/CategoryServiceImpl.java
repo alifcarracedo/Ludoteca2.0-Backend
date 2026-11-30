@@ -53,36 +53,11 @@ public class CategoryServiceImpl implements CategoryService {
         }
 
         category.setName(dto.getName());
+        category.setSubcategory(dto.getSubcategory());
 
-        if (dto.getParentId() !=null) {
-            if (id != null && id.equals(dto.getParentId())) {
-                throw new RuntimeException("A category cannot be its own parent");
-            }
-            Category parent = this.get(dto.getParentId());
-            if (id != null && isDescendant(category, parent.getId())) {
-                throw new RuntimeException("Cannot assign a descendant as parent");
-            }
-            category.setParent(parent);
-
-        } else {
-            category.setParent(null);
-        }
         this.categoryRepository.save(category);
 
     }
-
-
-        private boolean isDescendant(Category category, Long possibleDescendantId) {
-            for (Category subcategory : category.getSubcategories()) {
-                if (subcategory.getId().equals(possibleDescendantId)) {
-                    return true;
-                }
-                if (isDescendant(subcategory, possibleDescendantId)) {
-                    return true;
-                }
-            }
-            return false;
-        }
 
 
     @Override
