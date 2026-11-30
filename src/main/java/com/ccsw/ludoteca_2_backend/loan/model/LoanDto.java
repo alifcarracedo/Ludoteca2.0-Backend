@@ -1,7 +1,7 @@
 package com.ccsw.ludoteca_2_backend.loan.model;
 
 import com.ccsw.ludoteca_2_backend.client.model.ClientDto;
-import com.ccsw.ludoteca_2_backend.game.model.GameDto;
+import com.ccsw.ludoteca_2_backend.product.model.ProductDto;
 
 import java.time.LocalDate;
 
@@ -13,7 +13,7 @@ public class LoanDto {
 
     private Long id;
 
-    private GameDto game;
+    private ProductDto product;
 
     private ClientDto client;
 
@@ -38,19 +38,19 @@ public class LoanDto {
     }
 
     /**
-     * @return game
+     * @return product
      */
-    public GameDto getGame() {
+    public ProductDto getProduct() {
 
-        return this.game;
+        return this.product;
     }
 
     /**
-     * @param game new value of {@link #getGame}.
+     * @param product new value of {@link #getProduct}.
      */
-    public void setGame(GameDto game) {
+    public void setProduct(ProductDto product) {
 
-        this.game = game;
+        this.product = product;
     }
 
     /**

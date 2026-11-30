@@ -14,6 +14,8 @@ public class CategoryDto {
     private Long parentId;
     private List<CategoryDto> subcategories;
 
+    private String subcategory;
+
     /**
      * @return id
      */
