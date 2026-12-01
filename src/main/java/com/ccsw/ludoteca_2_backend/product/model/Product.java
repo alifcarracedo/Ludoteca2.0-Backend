@@ -1,13 +1,14 @@
-package com.ccsw.ludoteca_2_backend.game.model;
+package com.ccsw.ludoteca_2_backend.product.model;
 
 import com.ccsw.ludoteca_2_backend.author.model.Author;
 import com.ccsw.ludoteca_2_backend.category.model.Category;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Min;
 
 @Entity
-@Table(name = "game")
-public class Game {
+@Table(name = "product")
+public class Product {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -18,18 +19,26 @@ public class Game {
     private String title;
 
     @Column(name = "age", nullable = false)
-    private String age;
+    private Integer age;
 
     @ManyToOne
-    @JoinColumn(name = "category_id", nullable = false)
+    @JoinColumn(name = "category", nullable = false)
     private Category category;
+
+    @Column(name = "subcategory", nullable = false)
+    private String subcategory;
 
     @ManyToOne
     @JoinColumn(name = "author_id", nullable = false)
     private Author author;
 
-    @Column(name = "image")
+    @Column(name = "cantidad", nullable = false)
+    @Min(value = 0)
+    private int cantidad;
+
+    @Column(name = "image", nullable = false)
     private String image;
+
 
     public Long getId() {
 
@@ -51,12 +60,12 @@ public class Game {
         this.title = title;
     }
 
-    public String getAge() {
+    public int getAge() {
 
         return this.age;
     }
 
-    public void setAge(String age) {
+    public void setAge(int age) {
 
         this.age = age;
     }
@@ -81,8 +90,24 @@ public class Game {
         this.author = author;
     }
 
+    public String getSubcategory() {
+        return this.subcategory;
+    }
+
+    public void setSubcategory() {
+        this.subcategory = subcategory;
+    }
+
+    public int getCantidad() {
+        return cantidad;
+    }
+
+    public void setCantidad(int cantidad) {
+        this.cantidad = cantidad;
+    }
+
     public String getImage() {
-        return this.image;
+        return image;
     }
 
     public void setImage(String image) {

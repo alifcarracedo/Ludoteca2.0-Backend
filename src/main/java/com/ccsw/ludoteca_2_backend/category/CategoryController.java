@@ -39,15 +39,23 @@ public class CategoryController {
 
         List<Category> categories = this.categoryService.findAll();
 
-        return categories.stream().map(e -> mapper.map(e, CategoryDto.class)).collect(Collectors.toList());
+        return categories.stream()
+                .map(this::convertToDto)
+                .collect(Collectors.toList());
     }
 
-    /**
-     * Método para crear o actualizar una {@link Category}
-     *
-     * @param id  PK de la entidad
-     * @param dto datos de la entidad
-     */
+
+    private CategoryDto convertToDto(Category category) {
+        CategoryDto dto = new CategoryDto();
+
+        dto.setId(category.getId());
+        dto.setName(category.getName());
+        dto.setSubcategory(category.getSubcategory());
+
+        return dto;
+    }
+
+
     @Operation(summary = "Save or Update", description = "Method that saves or updates a Category"
     )
     @RequestMapping(path = {"", "/{id}"}, method = RequestMethod.PUT)

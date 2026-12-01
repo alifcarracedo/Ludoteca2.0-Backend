@@ -2,6 +2,7 @@ package com.ccsw.ludoteca_2_backend.category.model;
 
 import jakarta.persistence.*;
 
+
 /**
  * @author Joanne Zamorano
  *
@@ -17,6 +18,10 @@ public class Category {
 
     @Column(name = "name", nullable = false)
     private String name;
+
+    @Column(name = "subcategory", nullable = false)
+    private String subcategory;
+
 
     /**
      * @return id
@@ -49,5 +54,16 @@ public class Category {
 
         this.name = name;
     }
+
+    public String getSubcategory() {
+        return  this.subcategory;
+    }
+
+    public void setSubcategory(String subcategory) {
+        this.subcategory = subcategory;
+    }
+
+
+
 
 }

@@ -1,7 +1,7 @@
 package com.ccsw.ludoteca_2_backend.loan.model;
 
 import com.ccsw.ludoteca_2_backend.client.model.Client;
-import com.ccsw.ludoteca_2_backend.game.model.Game;
+import com.ccsw.ludoteca_2_backend.product.model.Product;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
@@ -20,8 +20,8 @@ public class Loan {
     private Long id;
 
     @ManyToOne
-    @JoinColumn(name = "game_id", nullable = false)
-    private Game game;
+    @JoinColumn(name = "product_id", nullable = false)
+    private Product product;
 
     @ManyToOne
     @JoinColumn(name = "client_id", nullable = false)
@@ -50,19 +50,19 @@ public class Loan {
     }
 
     /**
-     * @return game
+     * @return product
      */
-    public Game getGame() {
+    public Product getProduct() {
 
-        return this.game;
+        return this.product;
     }
 
     /**
-     * @param game new value of {@link #getGame}.
+     * @param product new value of {@link #getProduct}.
      */
-    public void setGame(Game game) {
+    public void setProduct(Product product) {
 
-        this.game = game;
+        this.product = product;
     }
 
     /**

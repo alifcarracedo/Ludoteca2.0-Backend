@@ -25,7 +25,8 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public Category get(Long id) {
 
-        return this.categoryRepository.findById(id).orElse(null);
+        return this.categoryRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Category not found"));
     }
 
     /**
@@ -52,13 +53,13 @@ public class CategoryServiceImpl implements CategoryService {
         }
 
         category.setName(dto.getName());
+        category.setSubcategory(dto.getSubcategory());
 
         this.categoryRepository.save(category);
+
     }
 
-    /**
-     * {@inheritDoc}
-     */
+
     @Override
     public void delete(Long id) throws Exception {
 
@@ -70,3 +71,4 @@ public class CategoryServiceImpl implements CategoryService {
     }
 
 }
+
