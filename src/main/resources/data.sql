@@ -134,3 +134,13 @@ INSERT INTO loan(product_id, client_id, start_date, end_date)
 VALUES (5, 7, '2026-05-02', '2026-05-13');
 INSERT INTO loan(product_id, client_id, start_date, end_date)
 VALUES (5, 5, '2026-09-29', '2026-10-06');
+
+INSERT INTO roles(id, name)
+VALUES (1, 'ADMIN');
+INSERT INTO roles(id, name)
+VALUES (2, 'CLIENT');
+
+INSERT INTO users(id, username, password, role_id)
+VALUES (2, 'user', '{noop}123', 2);
+INSERT INTO users(id, username, password, role_id)
+VALUES (1, 'admin', '{noop}123', 1);

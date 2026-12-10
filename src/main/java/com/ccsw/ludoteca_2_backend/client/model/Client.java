@@ -1,5 +1,6 @@
 package com.ccsw.ludoteca_2_backend.client.model;
 
+import com.ccsw.ludoteca_2_backend.user.model.User;
 import jakarta.persistence.*;
 
 /**
@@ -17,6 +18,10 @@ public class Client {
 
     @Column(name = "name", nullable = false, unique = true)
     private String name;
+
+    @OneToOne
+    @JoinColumn(name = "user_id")
+    private User user;
 
     /**
      * @return id
@@ -50,4 +55,11 @@ public class Client {
         this.name = name;
     }
 
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
 }
