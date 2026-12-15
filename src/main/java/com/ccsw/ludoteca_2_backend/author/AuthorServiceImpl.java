@@ -14,7 +14,6 @@ import java.util.List;
 import com.ccsw.ludoteca_2_backend.author.model.Author;
 import com.ccsw.ludoteca_2_backend.author.model.AuthorDto;
 import com.ccsw.ludoteca_2_backend.author.model.AuthorSearchDto;
-//import com.ccsw.ludoteca_2_backend.game.GameService;
 
 /**
  * @author ccsw
@@ -26,12 +25,6 @@ public class AuthorServiceImpl implements AuthorService {
 
     @Autowired
     AuthorRepository authorRepository;
-
-    /*
-    @Autowired
-    @Lazy
-    GameService gameService;
-    */
 
     /**
      * {@inheritDoc}
@@ -79,12 +72,6 @@ public class AuthorServiceImpl implements AuthorService {
         if(this.get(id) == null){
             throw new Exception("Not exists");
         }
-
-        /*
-        if(this.gameService.existsAuthor(id)) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "El autor tiene juegos asociados y no se puede eliminar");
-        }
-        */
 
         this.authorRepository.deleteById(id);
     }

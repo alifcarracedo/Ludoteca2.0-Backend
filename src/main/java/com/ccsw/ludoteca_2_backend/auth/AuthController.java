@@ -34,13 +34,6 @@ public class AuthController {
     public AuthResponseDto login(
             @RequestBody AuthRequestDto request) {
 
-        System.out.println("ENTRA LOGIN");
-        System.out.println("USER: " + request.getUsername());
-
-        System.out.println(
-                userRepository.findByUsername("admin")
-        );
-
         try {
 
             authenticationManager.authenticate(
